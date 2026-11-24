@@ -1,0 +1,36 @@
+<!-- SLIDER -->
+<app-slider></app-slider>
+
+<!-- Shop Category -->
+<app-shop-by-category></app-shop-by-category>
+
+<!-- Luxury Product -->
+<app-luxury-perfumes> </app-luxury-perfumes>
+
+<!-- Adv Scented Candles-->
+<app-adv-candles></app-adv-candles>
+
+<!-- Features Bar-->
+<app-features-bar></app-features-bar>
+
+<!-- Login PoPuP -->
+<div class="popup-overlay" *ngIf="showLoginPopup">
+  <div class="popup-box">
+    <h3>Please Login</h3>
+    <p>Login to continue shopping and add items to your cart.</p>
+    <div class="popup-actions">
+      <button class="btn-login" (click)="goToLogin()">Login</button>
+      <button class="btn-close" (click)="closePopup()">Maybe Later</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom to Top -->
+<button
+  class="back-to-top"
+  [class.show]="showTopBtn"
+  (click)="scrollToTop()"
+  aria-label="Back to Top"
+>
+  <i class="fa-solid fa-arrow-up fa-bounce"></i>
+</button>

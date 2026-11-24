@@ -1,0 +1,44 @@
+<section class="brands">
+<div class="brands-title">
+  <h2>All Brands</h2>
+  <p>
+    Discover iconic perfume brands, from timeless luxury to everyday favorites.
+  </p>
+
+  <div class="search-box desktop-only">
+    <input
+      type="text"
+      [value]="searchText"
+      (input)="onSearch($event)"
+      placeholder="Search your fragrance"
+      aria-label="Search your fragrance"
+    />
+    <button type="button" aria-label="Search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>
+
+<div class="brands-s">
+<div class="brands-list">
+  <div class="brand-group" *ngFor="let group of groupedBrands">
+    <h3 class="alphabet-title">
+      {{ group.letter }}
+    </h3>
+
+    <!-- BRANDS GRID -->
+    <div class="brands-grid">
+      <a *ngFor="let product of group.brands" class="brand-name">
+        {{ product.name }}
+      </a>
+    </div>
+  </div>
+
+  <div class="no-results" *ngIf="groupedBrands.length === 0">
+    <h2>No Brands Found</h2>
+
+    <p>Try searching for another perfume brand.</p>
+  </div>
+</div>
+</div>
+</section>

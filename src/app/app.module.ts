@@ -1,23 +1,30 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { AuthModule } from './auth/auth.module';
-import { HomieModule } from './home/homie.module';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { AuthInterceptor } from './services/auth.interceptor';
 
+import { AuthModule } from './features/auth/auth.module';
+import { HomeModule } from './features/home/home.module';
+import { SharedModule } from './shared/shared.module';
+
+import { AuthInterceptor } from './core/auth.interceptor';
+import { ProfileComponent } from './profile/profile.component';
+import { Pagenotfound404Component } from './features/pagenotfound404/pagenotfound404.component';
+import { AllbrandsComponent } from './features/allbrands/allbrands.component';
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, ProfileComponent, Pagenotfound404Component, AllbrandsComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    AuthModule,
-    HomieModule,
     HttpClientModule,
+    SharedModule, 
+    AuthModule,
+    HomeModule,
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },

@@ -1,0 +1,91 @@
+<!-- Background -->
+<div class="background">
+  <img
+    src="../../../assets/SliderImages/slider1.png"
+    alt="Perfume background img"
+  />
+</div>
+
+<!-- Login Container -->
+<div class="login-container">
+  <!-- Login Box -->
+  <div class="login-box">
+    <h2>
+      <i
+        class="fa-solid fa-spray-can-sparkles"
+        style="color: rgb(255, 212, 59)"
+      ></i>
+      Login
+      <i
+        class="fa-solid fa-spray-can-sparkles"
+        style="color: rgb(255, 212, 59)"
+      ></i>
+    </h2>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <div class="form-group">
+        <input
+          type="email"
+          placeholder="Enter Email Address"
+          formControlName="email"
+        />
+        <small
+          class="field-error"
+          *ngIf="email?.touched && email?.errors?.['required']"
+        >
+          Email is required
+        </small>
+        <small
+          class="field-error"
+          *ngIf="email?.touched && email?.errors?.['email']"
+        >
+          Enter a valid email
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Enter Password"
+          formControlName="password"
+        />
+        <button
+          type="button"
+          class="toggle-password"
+          (click)="togglePassword()"
+          aria-label="Show or hide password"
+        >
+          <i
+            class="fa-solid"
+            [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"
+          ></i>
+        </button>
+      </div>
+      <small
+        class="field-error"
+        *ngIf="password?.touched && password?.errors?.['required']"
+      >
+        Password is required
+      </small>
+
+      <a routerLink="/forgot-password" class="forget-password"
+        >Forgot Password</a
+      >
+
+      <!-- server error (wrong email or password) -->
+      <p class="server-error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? "Logging in..." : "Login" }}
+      </button>
+    </form>
+
+    <p>
+      Don't have an account ?
+      <a routerLink="/signup">Create Account</a>
+    </p>
+  </div>
+</div>
