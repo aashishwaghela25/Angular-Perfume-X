@@ -7,9 +7,21 @@ import { Component } from '@angular/core';
 })
 export class ShopByCategoryComponent {
   categories = [
-    { name: 'Men', image: 'assets/luxuryPerfumes/men.jpg', link: '/men' },
-    { name: 'Women', image: 'assets/luxuryPerfumes/women.jpg', link: '/women' },
-    { name: 'Unisex', image: 'assets/luxuryPerfumes/unisex.jpg', link: '/unisex' },
-    { name: 'Attar', image: 'assets/luxuryPerfumes/attar.webp', link: '/attar'},
+    {
+      name: 'Men',
+      image: 'assets/luxuryPerfumes/men.jpg',
+    },
+    {
+      name: 'Women',
+      image: 'assets/luxuryPerfumes/women.jpg',
+    },
+    {
+      name: 'Unisex',
+      image: 'assets/luxuryPerfumes/unisex.jpg',
+    },
+    {
+      name: 'Attar',
+      image: 'assets/luxuryPerfumes/attar.webp',
+    },
   ];
 }

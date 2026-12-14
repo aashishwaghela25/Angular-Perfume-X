@@ -1,6 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { CartService } from 'src/app/core/cart.service';
 
 @Component({
   selector: 'app-navbar',
@@ -10,11 +11,13 @@ import { AuthService } from '../../core/auth.service';
 export class NavbarComponent {
   menuOpen = false;
   accountOpen = false;
+  order = false;
   openDropdown: string | null = null;
 
   constructor(
     private auth: AuthService,
     private router: Router,
+    public cartService: CartService,
   ) {}
 
   get isLoggedIn(): boolean {

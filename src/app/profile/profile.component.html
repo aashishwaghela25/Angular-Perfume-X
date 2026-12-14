@@ -1,3 +1,4 @@
+<section class="profile">
 <!-- Profile Details -->
 <div class="profile-wrap">
   <p *ngIf="loading">Loading...</p>
@@ -8,7 +9,8 @@
     <div class="edit" title="Edit Profile">
       <i class="fa-solid fa-user-pen"></i>
     </div>
-    <h2>{{ user.name }}</h2>
+    <h2 class="profile-name">{{ user.name }}</h2>
+    <hr>
 
     <div class="details">
       <div class="row">
@@ -22,3 +24,4 @@
     <button class="logout" (click)="logout()">Logout</button>
   </div>
 </div>
+</section>

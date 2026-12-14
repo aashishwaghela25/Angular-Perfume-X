@@ -5,5 +5,14 @@
     <router-outlet></router-outlet>
   </main>
 
+  <button
+    class="back-to-top"
+    [class.show]="showTopBtn"
+    (click)="scrollToTop()"
+    aria-label="Back to Top"
+  >
+    <i class="fa-solid fa-arrow-up fa-bounce"></i>
+  </button>
+
   <app-footer></app-footer>
 </div>

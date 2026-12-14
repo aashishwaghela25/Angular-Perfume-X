@@ -74,41 +74,6 @@
   background: #111;
 }
 
-/* Back To Top */
-.back-to-top {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #c9a24d;
-  font-size: 28px;
-  line-height: 1;
-  cursor: pointer;
-  z-index: 999;
-
-  /* hidden by default */
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(20px);
-  transition:
-    opacity 0.3s,
-    transform 0.3s,
-    visibility 0.3s,
-    background 0.3s,
-    color 0.3s;
-}
-
-.back-to-top.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
 @media (max-width: 480px) {
   .back-to-top {
     right: 14px;

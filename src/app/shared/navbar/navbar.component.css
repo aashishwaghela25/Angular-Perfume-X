@@ -1,5 +1,5 @@
 .navbar-section {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -19,6 +19,7 @@
   gap: 20px;
   width: 100%;
   padding: 12px 30px;
+  box-sizing: border-box;
 }
 
 .left-group {
@@ -303,6 +304,19 @@ small {
     visibility: visible;
   }
 
+   .navbar-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 5px 0;
+    z-index: 1000;
+  }
+
+  .top-row {
+    padding: 10px 14px;
+  }
+
   .nav-links {
     position: fixed;
     top: 0;
@@ -332,31 +346,6 @@ small {
     font-size: 34px;
     line-height: 1;
     color: #111;
-    cursor: pointer;
-  }
-
-  /* Sidebar search */
-  .sidebar-search.sidebar-only {
-    display: flex;
-    margin-bottom: 14px;
-  }
-  .sidebar-search input {
-    flex: 1;
-    min-width: 0;
-    padding: 10px 14px;
-    border: 1px solid #333;
-    border-right: 0;
-    border-radius: 6px 0 0 6px;
-    background: #fff;
-    color: #111;
-    outline: none;
-  }
-  .sidebar-search button {
-    padding: 10px 14px;
-    border: 0;
-    border-radius: 0 6px 6px 0;
-    background: #c9a24d;
-    color: #fff;
     cursor: pointer;
   }
 
@@ -449,7 +438,7 @@ small {
     font-size: 20px;
     letter-spacing: 3px;
   }
-  small {
+  .logo small {
     font-size: 10px;
     letter-spacing: 2px;
   }

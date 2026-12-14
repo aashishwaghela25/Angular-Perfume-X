@@ -1,6 +1,7 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -10,14 +11,16 @@ export class HomeComponent implements OnInit, OnDestroy {
   showLoginPopup = false;
   private popupShow = false;
   private popupTimer: any;
-  showTopBtn = false;
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
+
     this.popupShow = !!sessionStorage.getItem('loginPopupShow');
     if (!this.isLoggedIn() && !this.popupShow) {
-      this.popupTimer = setTimeout(() => this.openPopup(), 10 * 1000);
+      this.popupTimer = setTimeout(() => this.openPopup(), 20 * 1000);
     }
   }
 
@@ -50,13 +53,5 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     clearTimeout(this.popupTimer);
-  }
-
-  @HostListener('window:scroll')
-  onWindowScroll() {
-    this.showTopBtn = window.scrollY > 300;
-  }
-  scrollToTop(){
-    window.scrollTo({top: 0, behavior: 'smooth'})
   }
 }

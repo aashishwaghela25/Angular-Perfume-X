@@ -6,12 +6,27 @@
   </p>
 
   <div class="perfume-container">
-    <div class="perfume-card" *ngFor="let product of products">
+    <div
+      class="perfume-card"
+      *ngFor="let product of products"
+      [routerLink]="['/viewproductdetails', product._id]"
+    >
       <img [src]="product.image" [alt]="product.name" />
-      <h2 class="perfume-name">{{product.name}}</h2>
-      <p class="perfume-price">₹{{product.price}}</p>
-      <button>Add To Cart</button>
+      <h2 class="perfume-brand">{{ product.brand | uppercase }}</h2>
+      <p class="perfume-name">{{ product.name }}</p>
+
+      <p class="old-price">
+        {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+      </p>
+      <p class="discount">{{ getDiscount(product) }}% Off</p>
+      <h3 class="final-price">
+        {{
+          getDiscountPrice(product)
+            | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+        }}
+      </h3>
+      <button type="button" (click)="cart(product)">Add To Cart</button>
     </div>
   </div>
 </section>
-
+<hr />

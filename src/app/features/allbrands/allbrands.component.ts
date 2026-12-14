@@ -1,125 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';         
+import { ActivatedRoute } from '@angular/router';          
+import { BRANDS } from './brands.data';
 
 @Component({
   selector: 'app-allbrands',
   templateUrl: './allbrands.component.html',
   styleUrls: ['./allbrands.component.css'],
 })
-export class AllbrandsComponent {
+export class AllbrandsComponent implements OnInit {         
   searchText = '';
+  products = BRANDS;
 
-  products = [
-    { name: 'Acqua di Parma' },
-    { name: 'Afnan' },
-    { name: 'Amouage' },
-    { name: 'Armani' },
-    { name: 'Armaf' },
-    { name: 'Azzaro' },
+  constructor(private route: ActivatedRoute) {}
 
-    { name: 'BDK Parfums' },
-    { name: 'Bentley' },
-    { name: 'Bond No. 9' },
-    { name: 'Burberry' },
-    { name: 'Byredo' },
-
-    { name: 'Calvin Klein' },
-    { name: 'Carolina Herrera' },
-    { name: 'Cartier' },
-    { name: 'Chanel' },
-    { name: 'Chloé' },
-    { name: 'Christian Dior' },
-    { name: 'Clive Christian' },
-    { name: 'Coach' },
-    { name: 'Creed' },
-
-    { name: 'Davidoff' },
-    { name: 'Diptyque' },
-    { name: 'Dolce & Gabbana' },
-    { name: 'Dunhill' },
-
-    { name: 'Elizabeth Arden' },
-
-
-    { name: 'Ferrari' },
-    { name: 'Floris' },
-
-    { name: 'Givenchy' },
-    { name: 'Gucci' },
-    { name: 'Guess' },
-
-    { name: 'Hermès' },
-    { name: 'Hugo Boss' },
-
-    { name: 'Initio Parfums Privés' },
-    { name: 'Issey Miyake' },
-
-    { name: 'Jean Paul Gaultier' },
-    { name: 'Jo Malone London' },
-
-    { name: 'Kajal Perfumes' },
-    { name: 'Kenzo' },
-    { name: 'Kilian Paris' },
-
-    { name: 'Lattafa' },
-    { name: 'Le Labo' },
-    { name: 'Loewe' },
-    { name: 'Louis Vuitton' },
-
-    { name: 'Maison Francis Kurkdjian' },
-    { name: 'Maison Margiela' },
-    { name: 'Mancera' },
-    { name: 'Marc Jacobs' },
-    { name: 'Montale' },
-    { name: 'Montblanc' },
-
-    { name: 'Narciso Rodriguez' },
-    { name: 'Nasomatto' },
-    { name: 'Nishane' },
-    { name: 'Nina Ricci' },
-
-    { name: 'Ormonde Jayne' },
-    { name: 'Oscar de la Renta' },
-
-    { name: 'Paco Rabanne' },
-    { name: 'Parfums de Marly' },
-    { name: 'Penhaligon’s' },
-    { name: 'Prada' },
-
-    { name: 'Ralph Lauren' },
-    { name: 'Rasasi' },
-    { name: 'Roja Parfums' },
-    { name: 'Rochas' },
-
-    { name: 'Serge Lutens' },
-    { name: 'Shiseido' },
-    { name: 'Sisley' },
-    { name: 'Swiss Arabian' },
-
-    { name: 'Tauer Perfumes' },
-    { name: 'The House of Oud' },
-    { name: 'Tom Ford' },
-    { name: 'Tommy Hilfiger' },
-    { name: 'Trussardi' },
-
-    { name: 'Ulric de Varens' },
-
-    { name: 'Valentino' },
-    { name: 'Van Cleef & Arpels' },
-    { name: 'Versace' },
-    { name: 'Viktor & Rolf' },
-
-    { name: 'Widian' },
-    { name: 'Woods of Windsor' },
-
-    { name: 'Xerjoff' },
-
-    { name: 'Yves Saint Laurent' },
-    { name: 'Yves Rocher' },
-
-    { name: 'Zadig & Voltaire' },
-    { name: 'Zara' },
-    { name: 'Zoologist Perfumes' },
-  ];
+  ngOnInit(): void {
+    this.route.queryParamMap.subscribe((p) => {
+      this.searchText = p.get('q') ?? '';
+    });
+  }
 
   onSearch(event: Event): void {
     const input = event.target as HTMLInputElement;

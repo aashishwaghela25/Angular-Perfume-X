@@ -1,0 +1,310 @@
+.category-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.category-title {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 30px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #111;
+  margin-bottom: 35px;
+}
+
+.search-box {
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 1px solid #333;         
+  border-radius: 6px;              
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 15px;
+  background: #fff;
+  color: #111;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-box input:focus {
+  border-color: #c9a24d;
+  box-shadow: 0 0 0 2px rgba(201, 162, 77, 0.35);
+}
+.search-box input::placeholder {
+  color: #888;
+}
+
+.perfume-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 0 0;
+  cursor: pointer;
+}
+
+/* ---------- Card ---------- */
+.perfume-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.perfume-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f6f6f6;
+}
+.perfume-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.perfume-brand {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 18px;
+}
+
+.perfume-name {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  line-height: 1.3;
+  margin: 14px 0 6px;
+  color: #222;
+}
+
+.old-price {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  margin: 0 0 16px;
+  color: #777;
+  text-decoration: line-through;
+}
+
+.final-price {
+  text-align: center;
+  color: #b8860b;
+  font-size: 20px;
+}
+
+.discount {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #e63946;
+  color: white;
+  font-size: 15px;
+  padding: 7px 12px;
+  border-radius: 25px;
+  display: inline-block;
+  animation: bounce 1.5s infinite;
+  z-index: 2;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.final-price {
+  color: #b8860b;
+  font-size: 20px;
+}
+
+.perfume-card button {
+  margin-top: auto; /* pushes button to the bottom */
+  width: 100%;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background-color: #111;
+  padding: 13px 20px;
+  border: 1px solid #111;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.p-empty {
+  text-align: center;
+  padding: 20px;
+}
+
+.p-empty {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #777;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 35px auto;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  padding: 10px 16px;
+  border: 1px solid #c9a24d;
+  border-radius: 5px;
+  background: #fff;
+  color: #111;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover:not(:disabled),
+.pagination button.active {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    gap: 6px;
+  }
+
+  .pagination button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (hover: hover) {
+  .perfume-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  .perfume-card:hover .perfume-img img {
+    transform: scale(1.05);
+  }
+  .perfume-card button:hover {
+    background-color: #fff;
+    color: #111;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.perfume-card button:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Large laptop ---------- */
+@media (max-width: 1199.98px) {
+  .perfume-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991.98px) {
+  .luxury-perfumes {
+    padding: 50px 24px;
+  }
+  .perfume-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* ---------- Mobile (2 columns like real shops) ---------- */
+@media (max-width: 600px) {
+  .luxury-perfumes {
+    padding: 40px 14px;
+  }
+  .perfume-container {
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .perfume-card {
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .perfume-img {
+    border-radius: 8px;
+  }
+  .perfume-name {
+    font-size: 0.95rem;
+    margin: 10px 0 4px;
+  }
+  .perfume-price {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .perfume-card button {
+    padding: 11px 8px;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+}
+
+/* ---------- Very small phones: 1 column ---------- */
+@media (max-width: 359.98px) {
+  .perfume-container {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 300px;
+  }
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .perfume-card,
+  .perfume-img img,
+  .perfume-card button {
+    transition: none;
+  }
+}

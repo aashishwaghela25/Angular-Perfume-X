@@ -13,9 +13,6 @@
       placeholder="Search your fragrance"
       aria-label="Search your fragrance"
     />
-    <button type="button" aria-label="Search">
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-    </button>
   </div>
 </div>
 
@@ -28,15 +25,15 @@
 
     <!-- BRANDS GRID -->
     <div class="brands-grid">
-      <a *ngFor="let product of group.brands" class="brand-name">
-        {{ product.name }}
+      <a *ngFor="let b of group.brands"
+       class="brand-name" [routerLink]="b.link">
+        {{ b.name }}
       </a>
     </div>
   </div>
 
   <div class="no-results" *ngIf="groupedBrands.length === 0">
     <h2>No Brands Found</h2>
-
     <p>Try searching for another perfume brand.</p>
   </div>
 </div>

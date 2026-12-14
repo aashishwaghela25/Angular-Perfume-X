@@ -11,13 +11,6 @@
       >
         <span></span><span></span><span></span>
       </button>
-
-      <div class="search-box desktop-only">
-        <input type="search" placeholder="Search Your fragrance" />
-        <button type="button">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-      </div>
     </div>
 
     <!-- Center: Logo -->
@@ -51,6 +44,11 @@
               </a>
             </li>
             <li>
+              <a routerLink="/order" (click)="order = false">
+                <i class="fa-solid fa-spray-can-sparkles"></i> Order
+              </a>
+            </li>
+            <li>
               <button type="button" (click)="logout()">
                 <i class="fa-solid fa-right-from-bracket"></i> Log Out
               </button>
@@ -75,7 +73,10 @@
 
       <a class="icon-btn" routerLink="/cart" aria-label="Cart">
         <i class="fa-solid fa-cart-shopping"></i>
-        <span class="cart-count">0</span>
+
+        <span class="cart-count">
+          {{ cartService.cartCount$ | async }}
+        </span>
       </a>
     </div>
   </div>
@@ -84,61 +85,99 @@
   <div class="backdrop" [class.show]="menuOpen" (click)="closeMenu()"></div>
 
   <nav class="main-nav">
-    <div class="nav-links" [class.open]="menuOpen" (click)="$event.stopPropagation()">
-      <button type="button" class="sidebar-close" (click)="closeMenu()" aria-label="Close menu">
+    <div
+      class="nav-links"
+      [class.open]="menuOpen"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="sidebar-close"
+        (click)="closeMenu()"
+        aria-label="Close menu"
+      >
         &times;
       </button>
-
-      <!-- Sidebar search (mobile only) -->
-      <div class="sidebar-search sidebar-only">
-        <input type="search" placeholder="Search Your fragrance" />
-        <button type="button" aria-label="Search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-      </div>
 
       <ul>
         <li><a routerLink="/home" (click)="closeMenu()">Home</a></li>
 
         <li>
-          <a routerLink="/allbrands" routerLinkActive="active" (click)="closeMenu()">All Brands</a>
+          <a
+            routerLink="/allbrands"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+            >All Brands</a
+          >
         </li>
 
         <!-- Category -->
         <li class="dropdown" [class.open]="openDropdown === 'category'">
-          <a class="dropdown-toggle" role="button" (click)="toggleDropdown('category')">Category</a>
+          <a
+            class="dropdown-toggle"
+            role="button"
+            (click)="toggleDropdown('category')"
+            >Category</a
+          >
           <ul class="dropdown-menu" (click)="closeMenu()">
-            <li><a class="dropdown-item" routerLink="/women">Women</a></li>
-            <li><a class="dropdown-item" routerLink="/men">Men</a></li>
-            <li><a class="dropdown-item" routerLink="/unisex">Unisex</a></li>
-            <li><a class="dropdown-item" routerLink="/">Eau de Parfum</a></li>
-            <li><a class="dropdown-item" routerLink="/">Eau de Toilette</a></li>
-            <li><a class="dropdown-item" routerLink="/">Attar</a></li>
+            <li><a class="dropdown-item" routerLink="/category/Men">Men</a></li>
+            <li>
+              <a class="dropdown-item" routerLink="/category/Women">Women</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/category/Unisex">Unisex</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/category/Attar">Attar</a>
+            </li>
           </ul>
         </li>
 
         <!-- Bath & Body Care -->
         <li class="dropdown" [class.open]="openDropdown === 'bath'">
-          <a class="dropdown-toggle" role="button" (click)="toggleDropdown('bath')">
+          <a
+            class="dropdown-toggle"
+            role="button"
+            (click)="toggleDropdown('bath')"
+          >
             Bath &amp; Body Care
           </a>
           <ul class="dropdown-menu" (click)="closeMenu()">
-            <li><a class="dropdown-item" routerLink="/body-lotion">Body Lotion</a></li>
-            <li><a class="dropdown-item" routerLink="/shower-gel">Shower Gel</a></li>
-            <li><a class="dropdown-item" routerLink="/face-cream">Face Cream</a></li>
-            <li><a class="dropdown-item" routerLink="/hand-cream">Hand Cream</a></li>
+            <li>
+              <a class="dropdown-item" routerLink="/body-lotion">Body Lotion</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/shower-gel">Shower Gel</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/face-cream">Face Cream</a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/hand-cream">Hand Cream</a>
+            </li>
           </ul>
         </li>
 
         <!-- Home Fragrance -->
         <li class="dropdown" [class.open]="openDropdown === 'home'">
-          <a class="dropdown-toggle" role="button" (click)="toggleDropdown('home')">
+          <a
+            class="dropdown-toggle"
+            role="button"
+            (click)="toggleDropdown('home')"
+          >
             Home Fragrance
           </a>
           <ul class="dropdown-menu" (click)="closeMenu()">
-            <li><a class="dropdown-item" routerLink="/home-fragrance/candles">Scented Candles</a></li>
-            <li><a class="dropdown-item" routerLink="/home-fragrance/room-spray">Room Sprays</a></li>
-            <li><a class="dropdown-item" routerLink="/home-fragrance/car-perfume">Car Perfume</a></li>
+            <li>
+              <a class="dropdown-item" routerLink="/home-fragrance/candles"
+                >Scented Candles</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/home-fragrance/room-spray"
+                >Room Sprays</a
+              >
+            </li>
           </ul>
         </li>
       </ul>
@@ -149,6 +188,10 @@
         <ng-container *ngIf="isLoggedIn; else sidebarGuest">
           <a routerLink="/profile" (click)="closeMenu()">
             <i class="fa-solid fa-user"></i> Profile
+          </a>
+
+          <a routerLink="" (click)="order = false">
+            <i class="fa-solid fa-spray-can-sparkles"></i> Order
           </a>
         </ng-container>
 
@@ -162,9 +205,12 @@
           </a>
         </ng-template>
 
-        <a routerLink="/cart" (click)="closeMenu()">
-          <i class="fa-solid fa-cart-shopping"></i> Cart
-          <span class="sidebar-cart-count">0</span>
+        <a class="icon-btn" routerLink="/cart" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+
+          <span class="cart-count">
+            {{ cartService.cartCount$ | async }}
+          </span>
         </a>
 
         <button type="button" *ngIf="isLoggedIn" (click)="logout()">

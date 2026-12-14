@@ -1,7 +1,10 @@
 <section class="shop-category">
-
   <div class="category-list">
-    <a class="category-item" *ngFor="let c of categories">
+    <a
+      class="category-item"
+      *ngFor="let c of categories"
+      [routerLink]="['/category', c.name]"
+    >
       <div class="category-circle">
         <img [src]="c.image" [alt]="c.name" loading="lazy" />
       </div>

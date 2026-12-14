@@ -1,0 +1,46 @@
+<section class="cart-page">
+  <h2 class="cart-title">Add To Cart</h2>
+  <div class="cart-box">
+    <div class="cart-container">
+      <div *ngFor="let p of product; let i = index">
+        <img [src]="p.image" width="100" [alt]="p.name" />
+
+        <h3 class="p-name">Name: {{ p.name }}</h3>
+        <div class="size-selection">
+          <label>Select Size:</label>
+
+          <select
+            [(ngModel)]="p.selectedSize"
+            (ngModelChange)="changeSize(i, $event)"
+          >
+            <option value="100ml">100ml</option>
+            <option value="50ml">50ml</option>
+          </select>
+        </div>
+        <p class="old-price">Old Price:{{ p.price | currency: "INR" }}</p>
+        <p class="discount">Discount: {{ getDiscount(p) }}% Off</p>
+        <h3 class="final-price">
+          Final Price:
+          {{
+            getDiscountPrice(p) | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+          }}
+        </h3>
+
+        <button type="button" (click)="removeItem(i)">-</button>
+      </div>
+    </div>
+
+    <div class="cart-subTotal" *ngIf="product.length > 0">
+      <h2> Product SubTotal :</h2>
+      <h2>
+        {{ getSubtotal() | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+      </h2>
+    </div>
+    <div class="buy-nowBtn" *ngIf="product.length > 0">
+      <button type="button">Buy Now</button>
+    </div>
+    <div class="cart-empty">
+      <h3 *ngIf="product.length === 0">Your cart is empty!</h3>
+    </div>
+  </div>
+</section>

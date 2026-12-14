@@ -1,0 +1,67 @@
+<section class="category-page">
+  <h1 class="category-title">{{ categoryName | uppercase }} Perfumes</h1>
+
+  <div class="search-box desktop-only">
+    <input
+      type="text"
+      [value]="searchText"
+      (input)="onSearch($event)"
+      placeholder="Search your fragrance"
+      aria-label="Search your fragrance"
+    />
+  </div>
+  <div class="perfume-container">
+    <div
+      class="perfume-card"
+      *ngFor="let product of paginatedProducts"
+      [routerLink]="['/viewproductdetails', product._id]"
+    >
+      <img [src]="product.image" [alt]="product.name" />
+      <h2 class="perfume-brand">{{ product.brand | uppercase }}</h2>
+      <p class="perfume-name">{{ product.name }}</p>
+
+      <p class="old-price">
+        {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+      </p>
+      <p class="discount">{{ getDiscount(product) }}% Off</p>
+      <h3 class="final-price">
+        {{
+          getDiscountPrice(product)
+            | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+        }}
+      </h3>
+      <button type="button" (click)="cart(product)">Add To Cart</button>
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button
+      type="button"
+      (click)="changePage(currentPage - 1)"
+      [disabled]="currentPage === 1"
+    >
+      Previous
+    </button>
+
+    <button
+      type="button"
+      *ngFor="let page of [].constructor(totalPages); let i = index"
+      (click)="changePage(i + 1)"
+      [class.active]="currentPage === i + 1"
+    >
+      {{ i + 1 }}
+    </button>
+
+    <button
+      type="button"
+      (click)="changePage(currentPage + 1)"
+      [disabled]="currentPage === totalPages"
+    >
+      Next
+    </button>
+  </div>
+
+  <p class="p-empty" *ngIf="filteredProducts.length === 0">
+    No product Found !
+  </p>
+</section>

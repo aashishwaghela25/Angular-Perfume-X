@@ -1,0 +1,204 @@
+.product-details {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+.product-details h1 {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 32px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #222;
+  margin-bottom: 35px;
+}
+
+.product-box {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #fff;
+  border: 2px solid #eee5d8;
+  border-radius: 8px;
+  box-sizing: border-box;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.product-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  max-width: 400px;
+  height: 450px;
+  object-fit: contain;
+  padding: 20px;
+  border: 2px solid #eee5d8;
+}
+
+.product-info {
+  flex: 1;
+  padding: 20px;
+}
+
+.p-brand {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: #111;
+  letter-spacing: 1px;
+  letter-spacing: 1px;
+}
+
+.p-name {
+  font-size: 25px;
+  color: #111;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+.price-details {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.product-info label {
+  font-size: 20px;
+  color: #111;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.old-price {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  margin: 0 0 16px;
+  color: #666;
+  text-decoration: line-through;
+}
+
+.final-price {
+  margin: 0 0 16px;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  color: green;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 20px;
+}
+
+.discount {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #e63946;
+  color: white;
+  font-size: 15px;
+  padding: 7px 12px;
+  border-radius: 25px;
+  display: inline-block;
+  animation: bounce 1.5s infinite;
+  z-index: 2;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.product-info p {
+  font-size: 20px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  line-height: 1.8;
+  color: #111;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.product-button {
+  display: flex;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.product-info button {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  padding: 13px 25px;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background-color: #111;
+  border: 1px solid #111;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.product-info button:hover {
+  background: #fff;
+  color: #111;
+}
+
+.size-selection {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.size-selection label {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin: 0 15px 0 0;
+  cursor: pointer;
+}
+
+.size-selection select {
+  width: 150px;
+  padding: 10px;
+  border: 1px solid #c9a24d;
+  border-radius: 5px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .product-box {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .product-image,
+  .product-info {
+    width: 100%;
+  }
+
+  .product-image img {
+    height: 350px;
+  }
+
+  .product-info h2 {
+    font-size: 24px;
+  }
+}

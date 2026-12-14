@@ -9,25 +9,44 @@ import { AppComponent } from './app.component';
 import { AuthModule } from './features/auth/auth.module';
 import { HomeModule } from './features/home/home.module';
 import { SharedModule } from './shared/shared.module';
+import { AllbrandsModule } from './features/allbrands/allbrands.module';
+import { CategoryModule } from './features/category/category.module';
 
 import { AuthInterceptor } from './core/auth.interceptor';
 import { ProfileComponent } from './profile/profile.component';
 import { Pagenotfound404Component } from './features/pagenotfound404/pagenotfound404.component';
 import { AllbrandsComponent } from './features/allbrands/allbrands.component';
+import { AddtocartModule } from './features/addtocart/addtocart.module';
+import { OrdersModule } from './features/orders/orders.module';
+import { ViewproductModule } from './features/viewproduct/viewproduct.module';
 
 @NgModule({
-  declarations: [AppComponent, ProfileComponent, Pagenotfound404Component, AllbrandsComponent],
+  declarations: [
+    AppComponent,
+    ProfileComponent,
+    Pagenotfound404Component,
+    AllbrandsComponent,
+  ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
-    SharedModule, 
+    SharedModule,
     AuthModule,
     HomeModule,
+    CategoryModule,
+    AllbrandsModule,
+    AddtocartModule,
+    ViewproductModule,
+    OrdersModule,
   ],
   providers: [
-    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true,
+    },
   ],
   bootstrap: [AppComponent],
 })

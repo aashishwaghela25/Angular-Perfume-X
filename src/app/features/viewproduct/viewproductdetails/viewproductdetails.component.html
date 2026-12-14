@@ -1,0 +1,63 @@
+<section class="product-details" *ngIf="product">
+  <h1>View Product</h1>
+  <div class="product-box">
+    <div class="product-image">
+      <img [src]="product.image" [alt]="product.name" />
+    </div>
+
+    <div class="product-info">
+      <h2 class="p-brand">Brand : {{ product.brand | uppercase }}</h2>
+      <h2 class="p-name">Name : {{ product.name }}</h2>
+
+      <div class="price-details">
+        <p class="old-price">
+          <label>Old Price :</label>
+          {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+        </p>
+        <p class="discount">{{ getDiscount(product) }}% Off</p>
+        <h2 class="final-price">Final Price : 
+          {{
+            getDiscountPrice(product)
+              | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+          }}
+        </h2>
+      </div>
+
+      <div class="size-selection">
+        <label class="size-title">Select Size:</label>
+
+        <div class="size-options">
+          <label>
+            <input
+              type="radio"
+              name="size"
+              value="100ml"
+              [(ngModel)]="selectedSize"
+            />
+            100ml
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="size"
+              value="50ml"
+              [(ngModel)]="selectedSize"
+            />
+            50ml
+          </label>
+        </div>
+      </div>
+
+      <p>Category : {{ product.category | uppercase }}</p>
+
+      <p>{{ product.description }}</p>
+
+      <div class="product-button">
+        <button type="button" class="cart-btn" (click)="cart(product)">
+          Add To Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
