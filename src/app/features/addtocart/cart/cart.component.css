@@ -54,6 +54,7 @@
   height: 150px;
   object-fit: contain;
   padding: 10px;
+  cursor: pointer;
 }
 
 .size-selection {
@@ -176,7 +177,7 @@
   font-family: Georgia, 'Times New Roman', Times, serif;
   justify-content: center;
   gap: 20px;
-  color: #777;
+  color: #111;
   align-items: center;
   padding: 15px 20px;
   margin-top: 10px;

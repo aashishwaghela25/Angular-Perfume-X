@@ -26,13 +26,13 @@
             formControlName="email"
           />
           <small
-            class="field-error"
+            class="error-message"
             *ngIf="email?.touched && email?.errors?.['required']"
           >
             Email is required
           </small>
           <small
-            class="field-error"
+            class="error-message"
             *ngIf="email?.touched && email?.errors?.['email']"
           >
             Enter a valid email
@@ -59,7 +59,7 @@
           </button>
         </div>
         <small
-          class="field-error"
+          class="error-message"
           *ngIf="password?.touched && password?.errors?.['required']"
         >
           Password is required
@@ -70,14 +70,14 @@
         >
 
         <!-- server error (wrong email or password) -->
-        <p class="server-error" *ngIf="error">{{ error }}</p>
+        <p class="error-message" *ngIf="error">{{ error }}</p>
 
         <button type="submit" [disabled]="loading">
           {{ loading ? "Logging in..." : "Login" }}
         </button>
       </form>
 
-      <p>
+      <p class="new-account">
         Don't have an account ?
         <a routerLink="/signup">Create Account</a>
       </p>

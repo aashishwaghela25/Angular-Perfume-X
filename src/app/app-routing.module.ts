@@ -14,6 +14,14 @@ import { BrandpageComponent } from './features/allbrands/brandpage/brandpage.com
 import { CategorypageComponent } from './features/category/categorypage/categorypage.component';
 import { CartComponent } from './features/addtocart/cart/cart.component';
 import { ViewproductdetailsComponent } from './features/viewproduct/viewproductdetails/viewproductdetails.component';
+import { AttarComponent } from './features/attar/attar/attar.component';
+import { BodylotionComponent } from './features/bathandbodycare/bodylotion/bodylotion.component';
+import { ShowergelComponent } from './features/bathandbodycare/showergel/showergel.component';
+import { FacecreamComponent } from './features/bathandbodycare/facecream/facecream.component';
+import { ScentedcandlesComponent } from './features/homefragrance/scentedcandles/scentedcandles.component';
+import { RoomsprayComponent } from './features/homefragrance/roomspray/roomspray.component';
+import { BuynowComponent } from './features/addtocart/buynow/buynow.component';
+import { TrackOrderComponent } from './features/orders/track-order/track-order.component';
 
 const routes: Routes = [
   {
@@ -59,12 +67,44 @@ const routes: Routes = [
     component: CategorypageComponent,
   },
   {
+    path: 'attar',
+    component: AttarComponent,
+  },
+  {
     path: 'cart',
     component: CartComponent,
   },
   {
+    path: 'buy-now',
+    component: BuynowComponent,
+  },
+  {
+    path: 'track-order',
+    component: TrackOrderComponent,
+  },
+  {
     path: 'viewproductdetails/:id',
     component: ViewproductdetailsComponent,
+  },
+  {
+    path: 'body-lotion',
+    component: BodylotionComponent,
+  },
+  {
+    path: 'shower-gel',
+    component: ShowergelComponent,
+  },
+  {
+    path: 'face-cream',
+    component: FacecreamComponent,
+  },
+  {
+    path: 'scented-candles',
+    component: ScentedcandlesComponent,
+  },
+  {
+    path: 'room-spray',
+    component: RoomsprayComponent,
   },
   {
     path: '**',

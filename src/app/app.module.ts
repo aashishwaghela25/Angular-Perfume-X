@@ -19,6 +19,9 @@ import { AllbrandsComponent } from './features/allbrands/allbrands.component';
 import { AddtocartModule } from './features/addtocart/addtocart.module';
 import { OrdersModule } from './features/orders/orders.module';
 import { ViewproductModule } from './features/viewproduct/viewproduct.module';
+import { AttarComponent } from './features/attar/attar/attar.component';
+import { BathandbodycareModule } from './features/bathandbodycare/bathandbodycare.module';
+import { HomefragranceModule } from './features/homefragrance/homefragrance.module';
 
 @NgModule({
   declarations: [
@@ -26,6 +29,7 @@ import { ViewproductModule } from './features/viewproduct/viewproduct.module';
     ProfileComponent,
     Pagenotfound404Component,
     AllbrandsComponent,
+    AttarComponent,
   ],
   imports: [
     BrowserModule,
@@ -40,6 +44,8 @@ import { ViewproductModule } from './features/viewproduct/viewproduct.module';
     AddtocartModule,
     ViewproductModule,
     OrdersModule,
+    BathandbodycareModule,
+    HomefragranceModule,
   ],
   providers: [
     {

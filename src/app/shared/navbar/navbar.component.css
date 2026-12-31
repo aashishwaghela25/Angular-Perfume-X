@@ -4,12 +4,16 @@
   left: 0;
   width: 100%;
   z-index: 1000;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 0 0;
+
+  padding: 10px 0 12px;
+
   background: #fff;
   border-bottom: 1px solid #eee;
+  box-sizing: border-box;
 }
 
 .top-row {
@@ -29,7 +33,6 @@
   justify-self: start;
   width: 100%;
 }
-
 
 .hamburger {
   display: none;
@@ -85,7 +88,6 @@
   background-color: #c9a24d;
 }
 
-
 .logo a {
   display: flex;
   justify-content: center;
@@ -110,7 +112,6 @@ small {
   color: #b8975a;
   font-family: Georgia, "Times New Roman", Times, serif;
 }
-
 
 .header-icons {
   justify-self: end;
@@ -142,7 +143,6 @@ small {
   background: #c9a24d;
   border-radius: 50%;
 }
-
 
 .account-dropdown {
   position: relative;
@@ -196,7 +196,7 @@ small {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .sidebar-close,
 .backdrop {
@@ -222,7 +222,9 @@ small {
   text-decoration: none;
   padding-bottom: 4px;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.3s, color 0.3s;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
   cursor: pointer;
 }
 .nav-links > ul > li > a:hover,
@@ -304,7 +306,7 @@ small {
     visibility: visible;
   }
 
-   .navbar-section {
+  .navbar-section {
     position: fixed;
     top: 0;
     left: 0;

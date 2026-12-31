@@ -6,7 +6,6 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class CartService {
-
   private cartItemsSubject = new BehaviorSubject<Product[]>(
     JSON.parse(localStorage.getItem('cartItems') || '[]'),
   );
@@ -37,16 +36,15 @@ export class CartService {
   }
 
   updateProductSize(index: number, size: '100ml' | '50ml'): void {
+    const updatedItems = [...this.cartItemsSubject.value];
 
-  const updatedItems = [...this.cartItemsSubject.value];
+    updatedItems[index] = {
+      ...updatedItems[index],
+      selectedSize: size,
+    };
 
-  updatedItems[index] = {
-    ...updatedItems[index],
-    selectedSize: size
-  };
-
-  this.saveCart(updatedItems);
-}
+    this.saveCart(updatedItems);
+  }
 
   //remove product
   removeFromCart(index: number) {
@@ -57,7 +55,8 @@ export class CartService {
     this.saveCart(updatedItems);
   }
 
-  clearCart() {
-    this.saveCart([]);
+  clearCart(): void {
+    this.cartItemsSubject.next([]);
+    localStorage.removeItem('cartItems');
   }
 }

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
 import { CartService } from 'src/app/core/cart.service';
 
+
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
@@ -20,6 +21,7 @@ export class NavbarComponent {
     public cartService: CartService,
   ) {}
 
+  
   get isLoggedIn(): boolean {
     return this.auth.isLoggedIn();
   }

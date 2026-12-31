@@ -1,19 +1,24 @@
-import { Component, OnInit } from '@angular/core';         
-import { ActivatedRoute } from '@angular/router';          
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { BRANDS } from './brands.data';
+import { ViewportScroller } from '@angular/common';
 
 @Component({
   selector: 'app-allbrands',
   templateUrl: './allbrands.component.html',
   styleUrls: ['./allbrands.component.css'],
 })
-export class AllbrandsComponent implements OnInit {         
+export class AllbrandsComponent implements OnInit {
   searchText = '';
   products = BRANDS;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private viewportScroller: ViewportScroller,
+  ) {}
 
   ngOnInit(): void {
+    this.viewportScroller.scrollToPosition([0, 0]);
     this.route.queryParamMap.subscribe((p) => {
       this.searchText = p.get('q') ?? '';
     });

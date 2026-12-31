@@ -1,1 +1,72 @@
-<p>track-order works!</p>
+<section class="track-order-page">
+  <div class="track-order-container">
+    <div class="track-icon">📦</div>
+    <h2>Track My Order</h2>
+    <p class="subtitle">
+      Your fragrance is on its way! Enter your order tracking number below.
+    </p>
+
+    <div class="tracking-form">
+      <label>Order Tracking Number</label>
+      <input
+        type="text"
+        [(ngModel)]="orderToken"
+        placeholder="(e.g. PX12345678)"
+      />
+
+      <button type="button" (click)="trackOrder()">Track Order</button>
+    </div>
+
+    <p class="error-message" *ngIf="errormessage">{{ errormessage }}</p>
+  </div>
+
+  <!-- Order Details -->
+  <div class="order-details" *ngIf="orderFound">
+    <h3>Order Details</h3>
+
+    <div class="detail-row">
+      <span>Order ID</span>
+      <span class="status">{{ savedOrderToken }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span>Customer Name</span>
+      <span class="status">{{ customerName }}</span>
+    </div>
+
+    <div class="detail-row">
+      <span>Order Status</span>
+      <span class="status">{{ orderStatus }}</span>
+    </div>
+
+    <div class="tracking-progress">
+      <div class="progress-step active">
+        <span>✓</span>
+        <p>Order Placed</p>
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step">
+        <span>2</span>
+        <p>Processing</p>
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step">
+        <span>3</span>
+        <p>Shipped</p>
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step">
+        <span>4</span>
+        <p>Delivered</p>
+      </div>
+    </div>
+
+    <p class="thank-you">Thank you for shopping with PerfumeX!</p>
+  </div>
+</section>

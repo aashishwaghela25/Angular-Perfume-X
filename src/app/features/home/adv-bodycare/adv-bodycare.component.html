@@ -1,0 +1,19 @@
+<section class="adv-body-care">
+  <h2 class="title">Bath & Body Care</h2>
+  <p class="subtitle">Discover our exclusive collection of Bath & Body Care</p>
+
+  <div class="body-care-container">
+    <div
+      class="body-care-items"
+      *ngFor="let product of products"
+      [routerLink]="['/viewproductdetails', product._id]"
+    >
+      <div class="card-body-care">
+        <img [src]="product.image" [alt]="product.name" loading="lazy" />
+      </div>
+      <h3 class="body-care-name">{{ product.name }}</h3>
+      <button type="button">View</button>
+    </div>
+  </div>
+</section>
+<hr>

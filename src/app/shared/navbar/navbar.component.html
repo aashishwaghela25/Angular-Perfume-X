@@ -44,8 +44,8 @@
               </a>
             </li>
             <li>
-              <a routerLink="/order" (click)="order = false">
-                <i class="fa-solid fa-spray-can-sparkles"></i> Order
+              <a routerLink="/track-order" (click)="order = false">
+                <i class="fa-solid fa-spray-can-sparkles"></i> Track Order
               </a>
             </li>
             <li>
@@ -128,7 +128,7 @@
               <a class="dropdown-item" routerLink="/category/Unisex">Unisex</a>
             </li>
             <li>
-              <a class="dropdown-item" routerLink="/category/Attar">Attar</a>
+              <a class="dropdown-item" routerLink="/attar">Attar</a>
             </li>
           </ul>
         </li>
@@ -152,9 +152,6 @@
             <li>
               <a class="dropdown-item" routerLink="/face-cream">Face Cream</a>
             </li>
-            <li>
-              <a class="dropdown-item" routerLink="/hand-cream">Hand Cream</a>
-            </li>
           </ul>
         </li>
 
@@ -169,14 +166,12 @@
           </a>
           <ul class="dropdown-menu" (click)="closeMenu()">
             <li>
-              <a class="dropdown-item" routerLink="/home-fragrance/candles"
+              <a class="dropdown-item" routerLink="/scented-candles"
                 >Scented Candles</a
               >
             </li>
             <li>
-              <a class="dropdown-item" routerLink="/home-fragrance/room-spray"
-                >Room Sprays</a
-              >
+              <a class="dropdown-item" routerLink="/room-spray">Room Sprays</a>
             </li>
           </ul>
         </li>
@@ -190,8 +185,16 @@
             <i class="fa-solid fa-user"></i> Profile
           </a>
 
-          <a routerLink="" (click)="order = false">
-            <i class="fa-solid fa-spray-can-sparkles"></i> Order
+          <a routerLink="/track-order" (click)="order = false">
+            <i class="fa-solid fa-spray-can-sparkles"></i> Track Order
+          </a>
+
+          <a class="icon-btn" routerLink="/cart" aria-label="Cart">
+            <i class="fa-solid fa-cart-shopping"></i> Cart
+
+            <span class="cart-count">
+              {{ cartService.cartCount$ | async }}
+            </span>
           </a>
         </ng-container>
 
@@ -204,14 +207,6 @@
             <i class="fa-solid fa-user-plus"></i> Sign Up
           </a>
         </ng-template>
-
-        <a class="icon-btn" routerLink="/cart" aria-label="Cart">
-          <i class="fa-solid fa-cart-shopping"></i>
-
-          <span class="cart-count">
-            {{ cartService.cartCount$ | async }}
-          </span>
-        </a>
 
         <button type="button" *ngIf="isLoggedIn" (click)="logout()">
           <i class="fa-solid fa-right-from-bracket"></i> Log Out

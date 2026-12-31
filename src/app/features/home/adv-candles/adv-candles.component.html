@@ -1,4 +1,3 @@
-<!-- Section 1 -->
 <section class="adv-candles">
   <h2 class="home-title">Home Fragrance</h2>
   <p class="home-subtitle">
@@ -6,13 +5,17 @@
   </p>
 
   <div class="candles-container">
-    <div class="candles-items" *ngFor="let h of homie">
+    <div
+      class="candles-items"
+      *ngFor="let product of products"
+      [routerLink]="['/viewproductdetails', product._id]"
+    >
       <div class="card-candles">
-        <img [src]="h.image" [alt]="h.name" loading="lazy" />
+        <img [src]="product.image" [alt]="product.name" loading="lazy" />
       </div>
-      <h3 class="candle-name">{{h.name}}</h3>
+      <h3 class="candle-name">{{ product.name }}</h3>
       <button type="button">View</button>
     </div>
   </div>
 </section>
-<hr>
+<hr />

@@ -1,0 +1,176 @@
+.track-order-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  box-sizing: border-box;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.track-order-container {
+  max-width: 750px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border: 1px solid #eee5d8;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.track-icon {
+  text-align: center;
+  font-size: 45px;
+}
+
+.track-order-container h2 {
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 1px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #171717;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  line-height: 1.6;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+.tracking-form label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.tracking-form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+  font-size: 15px;
+  outline: none;
+}
+
+.tracking-form button {
+  margin: 15px auto;
+  display: block;
+  align-self: center;
+  padding: 13px 24px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background-color: #111;
+  border: 1px solid #111;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: 0.2s ease;
+}
+
+.tracking-form button:hover {
+  background: #fff;
+  color: #111;
+}
+
+.error-message {
+  color: #d32f2f;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.order-details {
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  margin: 35px auto 0;
+  padding: 25px;
+  background: #fffdf8;
+  border: 1px solid #eee5d8;
+  border-radius: 8px;
+}
+
+.order-details h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee5d8;
+}
+
+.status {
+  color: #b58a35;
+}
+
+.tracking-progress {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.progress-step {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  flex: 1;
+}
+
+.progress-step span {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+}
+
+.progress-step.active {
+  color: #b58a35;
+}
+
+.progress-step.active span {
+  background: #c9a24d;
+  color: white;
+  border-color: #c9a24d;
+}
+
+.progress-line {
+  height: 2px;
+  background: #ddd;
+  flex: 0.5;
+  margin-top: 16px;
+}
+
+.thank-you {
+  text-align: center;
+  margin-top: 30px;
+  color: #777;
+}
+
+@media (max-width: 600px) {
+  .track-order-container {
+    padding: 22px 15px;
+  }
+
+  .tracking-progress {
+    gap: 3px;
+  }
+
+  .progress-step {
+    font-size: 10px;
+  }
+}

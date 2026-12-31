@@ -1,0 +1,177 @@
+.adv-body-care {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.title {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: #222;
+}
+
+.subtitle {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  color: #777;
+  margin: 0 auto 20px;
+  max-width: 600px;
+}
+
+.body-care-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 0 0;
+}
+
+.body-care-items {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card-body-care {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f6f6f6;
+}
+
+.card-body-care img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+.body-care-name {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 14px 0 6px;
+  color: #222;
+}
+
+.body-care-items button {
+  margin-top: auto;
+  width: 100%;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background-color: #111;
+  padding: 13px 20px;
+  border: 1px solid #111;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .body-care-items:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  .body-care-items:hover .card-body-care img {
+    transform: scale(1.05);
+  }
+  .body-care-items button:hover {
+    background-color: #fff;
+    color: #111;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.body-care-items button:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Large laptop ---------- */
+@media (max-width: 1199.98px) {
+  .body-care-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991.98px) {
+  .adv-body-care {
+    padding: 50px 24px;
+  }
+  .body-care-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* ---------- Mobile (2 columns) ---------- */
+@media (max-width: 600px) {
+  .adv-body-care {
+    padding: 40px 14px;
+  }
+  .body-care-container {
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .body-care-items {
+    padding: 10px;
+    border-radius: 10px;
+  }
+  .card-body-care {
+    border-radius: 8px;
+  }
+  .body-care-name {
+    font-size: 0.95rem;
+    margin: 10px 0 4px;
+  }
+  .body-price {
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .body-care-items button {
+    padding: 11px 8px;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+}
+
+/* ---------- Very small phones: 1 column ---------- */
+@media (max-width: 359.98px) {
+  .body-care-container {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 300px;
+  }
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .body-care-items,
+  .card-body-care img,
+  .body-care-items button {
+    transition: none;
+  }
+}

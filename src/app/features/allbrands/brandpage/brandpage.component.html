@@ -1,30 +1,102 @@
 <section class="brand-page">
   <h2 class="brand-title">{{ brandName | uppercase }}</h2>
 
-  <div class="perfume-container">
-    <div
-      class="perfume-card"
-      *ngFor="let product of products"
-      [routerLink]="['/viewproductdetails', product._id]"
-    >
-      <img [src]="product.image" [alt]="product.name" />
-      <h2 class="perfume-brand">{{ product.brand | uppercase }}</h2>
-      <p class="perfume-name">{{ product.name }}</p>
-      <p class="old-price">
-        {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
-      </p>
-       <p class="discount">{{ getDiscount(product) }}% Off</p>
-      <h3 class="final-price">
-        {{
-          getDiscountPrice(product)
-            | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
-        }}
-      </h3>
-      <button type="button" (click)="cart(product)">Add To Cart</button>
-    </div>
-  </div>
+  <div class="brand-layout">
+      <aside class="gender-sidebar">
+      <h3 class="filter-title">Gender</h3>
 
-  <p *ngIf="products.length === 0" class="no-products">
-    No products found for {{ brandName }}
-  </p>
+      <div class="gender-options">
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="All"
+            [checked]="selectedGender === 'All'"
+            (change)="filterGender('All')"
+          />
+          <span>All Products</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Men"
+            [checked]="selectedGender === 'Men'"
+            (change)="filterGender('Men')"
+          />
+          <span>Men</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Women"
+            [checked]="selectedGender === 'Women'"
+            (change)="filterGender('Women')"
+          />
+          <span>Women</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Unisex"
+            [checked]="selectedGender === 'Unisex'"
+            (change)="filterGender('Unisex')"
+          />
+          <span>Unisex</span>
+        </label>
+      </div>
+      </aside>
+
+    <main class="product-section">
+      <div class="perfume-container">
+        <div
+          class="perfume-card"
+          *ngFor="let product of filteredProducts"
+          [routerLink]="['/viewproductdetails', product._id]"
+        >
+          <div class="perfume-img">
+            <img [src]="product.image" [alt]="product.name" />
+          </div>
+
+          <h2 class="perfume-brand">
+            {{ product.brand | uppercase }}
+          </h2>
+
+          <p class="perfume-name">
+            {{ product.name }}
+          </p>
+
+          <p class="old-price">
+            {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+          </p>
+
+          <p class="discount">{{ getDiscount(product) }}% Off</p>
+
+          <h3 class="final-price">
+            {{
+              getDiscountPrice(product)
+                | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+            }}
+          </h3>
+
+          <button
+            type="button"
+            (click)="cart(product); $event.stopPropagation()"
+          >
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+      <p *ngIf="filteredProducts.length === 0" class="no-products">
+        No products found for {{ selectedGender }}.
+        We Will Updated Soon.
+      </p>
+    </main>
+  </div>
 </section>

@@ -74,21 +74,18 @@ export const BRANDS = [
 
   { name: 'Paco Rabanne', link: '/allbrands/paco-rabanne' },
   { name: 'Parfums de Marly', link: '/allbrands/parfums-de-marly' },
-  { name: 'Penhaligon’s', link: '/allbrands/penhaligons' },
+  { name: 'Penhaligons', link: '/allbrands/penhaligons' },
   { name: 'Prada', link: '/allbrands/prada' },
 
   { name: 'Ralph Lauren', link: '/allbrands/ralph-lauren' },
   { name: 'Rasasi', link: '/allbrands/rasasi' },
-  { name: 'Roja Parfums', link: '/allbrands/roja-parfums' },
+  { name: 'Roja', link: '/allbrands/roja' },
   { name: 'Rochas', link: '/allbrands/rochas' },
 
   { name: 'Serge Lutens', link: '/allbrands/serge-lutens' },
   { name: 'Shiseido', link: '/allbrands/shiseido' },
   { name: 'Sisley', link: '/allbrands/sisley' },
-  { name: 'Swiss Arabian', link: '/allbrands/swiss-arabian' },
 
-  { name: 'Tauer Perfumes', link: '/allbrands/tauer-perfumes' },
-  { name: 'The House of Oud', link: '/allbrands/the-house-of-oud' },
   { name: 'Tom Ford', link: '/allbrands/tom-ford' },
   { name: 'Tommy Hilfiger', link: '/allbrands/tommy-hilfiger' },
   { name: 'Trussardi', link: '/allbrands/trussardi' },
@@ -96,17 +93,14 @@ export const BRANDS = [
   { name: 'Ulric de Varens', link: '/allbrands/ulric-de-varens' },
 
   { name: 'Valentino', link: '/allbrands/valentino' },
-  { name: 'Van Cleef & Arpels', link: '/allbrands/van-cleef-and-arpels' },
   { name: 'Versace', link: '/allbrands/versace' },
   { name: 'Viktor & Rolf', link: '/allbrands/viktor-and-rolf' },
 
   { name: 'Widian', link: '/allbrands/widian' },
-  { name: 'Woods of Windsor', link: '/allbrands/woods-of-windsor' },
 
   { name: 'Xerjoff', link: '/allbrands/xerjoff' },
 
   { name: 'Yves Saint Laurent', link: '/allbrands/yves-saint-laurent' },
-  { name: 'Yves Rocher', link: '/allbrands/yves-rocher' },
 
   { name: 'Zadig & Voltaire', link: '/allbrands/zadig-and-voltaire' },
   { name: 'Zara', link: '/allbrands/zara' },

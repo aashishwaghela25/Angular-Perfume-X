@@ -58,7 +58,7 @@
   text-transform: uppercase;
 }
 
-.form-group{
+.form-group {
   margin-bottom: 1rem;
 }
 
@@ -66,10 +66,10 @@
 .signup-box input {
   width: 100%;
   padding: 14px 16px;
-  margin-bottom: 20px;
   border: 1px solid transparent;
   outline: none;
   border-radius: 10px;
+  box-sizing: border-box;
   font-size: 15px;
   font-family: Georgia, "Times New Roman", Times, serif;
   background: rgba(255, 255, 255, 0.9);
@@ -107,9 +107,7 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-
-/* Create account text */
-.signup-box p {
+.already-account {
   text-align: center;
   margin-top: 25px;
   font-size: 20px;
@@ -118,7 +116,7 @@
   color: #111;
 }
 
-.signup-box p a {
+.already-account a {
   color: #111;
   text-decoration: none;
   font-size: 20px;
@@ -130,56 +128,61 @@
   color: white;
 }
 
-
 @keyframes fadeIn {
-  from{
+  from {
     opacity: 0;
     transform: translateY(10px);
   }
-  to{
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.signup-box span{
-  font-family: Georgia, 'Times New Roman', Times, serif;
-  font-weight: bold;
+.error-message {
   display: block;
+  font-family: Georgia, "Times New Roman", Times, serif;
   text-align: center;
+  font-size: 16px;
+  width: 100%;
+  margin: 8px auto;
+  letter-spacing: 0.5px;
+  color: #fff;
 }
 
-
-
-/* Password wrapper */
-.password-wrapper {
+/* Password Wrapper */
+.signup-box .password-wrapper {
   position: relative;
+  width: 100%;
   margin-bottom: 20px;
 }
 
 .signup-box .password-wrapper input {
-  margin-bottom: 0;
-  padding-right: 50px; /* space for the eye icon */
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 50px 14px 16px;
+  margin: 0;
 }
 
-.signup-box .toggle-password {
+.signup-box .password-wrapper .toggle-password {
   position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
+
+  width: 48px;
+  height: 48px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 48px;
-  height: 100%;
   margin: 0;
   padding: 0;
 
   background: transparent;
   border: none;
   border-radius: 0 10px 10px 0;
+
   box-shadow: none;
   transform: none;
   cursor: pointer;
@@ -187,11 +190,10 @@
 
 .signup-box .toggle-password i {
   font-size: 18px;
-  color: #111; 
-  transition: color 0.2s ease;
+  color: #111;
+  transition: color 0.3s ease;
 }
 
-/* Cancel the login button's hover effect */
 .signup-box .toggle-password:hover {
   background: transparent;
   box-shadow: none;
@@ -199,14 +201,43 @@
 }
 
 .signup-box .toggle-password:hover i {
-  color: #0ea5e9; 
+  color: #c9a24d;
 }
 
 .signup-box .toggle-password:focus-visible {
-  outline: 2px solid #7dd3fc;
+  outline: 2px solid #c9a24d;
   outline-offset: -4px;
 }
 
+.signup-box .password-wrapper .error-message {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+}
 
+@media (max-width: 576px) {
+  .signup-box {
+    padding: 30px 20px;
+  }
 
+  .signup-box h2 {
+    font-size: 24px;
+  }
 
+  .signup-box button {
+    width: 70%;
+  }
+
+  .already-account {
+    font-size: 16px;
+  }
+
+  .already-account a {
+    font-size: 16px;
+  }
+
+  .signup-box input {
+    font-size: 14px;
+  }
+}

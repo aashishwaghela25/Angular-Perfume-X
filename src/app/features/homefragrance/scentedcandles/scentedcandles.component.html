@@ -1,0 +1,44 @@
+<section class="scented-candles-page">
+  <h2 class="title">Scented Candles</h2>
+  <p class="subtitle">
+    Experience pure luxury with captivating fragrances that bring warmth,
+    elegance, and serenity to every space.
+  </p>
+
+  <main class="product-section">
+    <div class="product-container">
+      <div
+        class="product-card"
+        *ngFor="let product of filteredProducts"
+        [routerLink]="['/viewproductdetails', product._id]"
+      >
+        <div class="product-img">
+          <img [src]="product.image" [alt]="product.name" />
+        </div>
+        <p>{{ product.brand }}</p>
+
+        <h3>{{ product.name }}</h3>
+
+        <p class="old-price">
+          {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+        </p>
+
+        <p class="discount">{{ getDiscount(product) }}% Off</p>
+
+        <p class="final-price">
+          {{
+            getDiscountPrice(product)
+              | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+          }}
+        </p>
+
+        <button type="button" (click)="cart(product); $event.stopPropagation()">
+          Add To Cart
+        </button>
+      </div>
+    </div>
+    <div class="no-products" *ngIf="filteredProducts.length === 0">
+      <p>No Scented Candles Products Available!</p>
+    </div>
+  </main>
+</section>

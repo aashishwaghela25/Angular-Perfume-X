@@ -1,0 +1,94 @@
+<section class="attar-page">
+  <h1 class="attar-title">{{ brandName | uppercase}}</h1>
+  
+  <div class="brand-layout">
+    <aside class="gender-sidebar">
+      <h3 class="filter-title">Gender</h3>
+
+      <div class="gender-options">
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="All"
+            [(ngModel)]="selectedGender"
+            (change)="filterGender()"
+          />
+          <span>All Perfumes</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Men"
+            [(ngModel)]="selectedGender"
+            (change)="filterGender()"
+          />
+          <span>Men</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Women"
+            [(ngModel)]="selectedGender"
+            (change)="filterGender()"
+          />
+          <span>Women</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Unisex"
+            [(ngModel)]="selectedGender"
+            (change)="filterGender()"
+          />
+          <span>Unisex</span>
+        </label>
+      </div>
+    </aside>
+
+    <main class="product-section">
+      <div class="attar-container">
+        <div
+          class="attar-card"
+          *ngFor="let product of filteredProducts"
+          [routerLink]="['/viewproductdetails', product._id]"
+        >
+          <img [src]="product.image" [alt]="product.name" />
+
+          <p class="attar-brand">{{ product.brand | uppercase }}</p>
+          <h3 class="attar-name">{{ product.name }}</h3>
+
+          <p class="old-price">
+            {{ product.price | currency: "INR" : "symbol" : "1.0-0" : "en-IN" }}
+          </p>
+
+          <p class="discount">{{ getDiscount(product) }}% Off</p>
+
+          <h3 class="final-price">
+            {{
+              getDiscountPrice(product)
+                | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+            }}
+          </h3>
+
+          <button
+            type="button"
+            (click)="cart(product); $event.stopPropagation()"
+          >
+            Add To Cart
+          </button>
+        </div>
+      </div>
+
+      <p class="no-products" *ngIf="filteredProducts.length === 0">
+        No Attar products available.
+      </p>
+    </main>
+  </div>
+</section>

@@ -22,17 +22,25 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/signup`, user);
   }
 
-  //login
+  // LOGIN
   login(user: { email: string; password: string }): Observable<any> {
-    return this.http
-      .post<any>(`${this.apiUrl}/login`, user)
-      .pipe(tap((res) => localStorage.setItem('token', res.token)));
+    return this.http.post<any>(`${this.apiUrl}/login`, user).pipe(
+      tap((res) => {
+        localStorage.setItem('token', res.token);
+
+        // Store user details
+        localStorage.setItem('user', JSON.stringify(res.user));
+      }),
+    );
   }
 
+  // Logout
   logout(): void {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
   }
 
+  // Login Status
   isLoggedIn(): boolean {
     return !!localStorage.getItem('token');
   }
@@ -40,6 +48,12 @@ export class AuthService {
   //Profile
   getToken(): string | null {
     return localStorage.getItem('token');
+  }
+
+  // Get User Details
+  getUser(): any {
+    const user = localStorage.getItem('user');
+    return user ? JSON.parse(user) : null;
   }
 
   // get logged in user details

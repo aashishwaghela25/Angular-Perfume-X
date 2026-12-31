@@ -21,7 +21,6 @@ export class LoginComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // create the form first, so the template never sees an undefined form
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
@@ -45,23 +44,36 @@ export class LoginComponent implements OnInit {
     this.showPassword = !this.showPassword;
   }
 
+  //login submit
   onSubmit(): void {
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched(); // show validation errors
+      alert('Email And Password Fields are Required.')
       return;
     }
 
     this.loading = true;
     this.error = '';
 
-    this.authservice.login(this.loginForm.value).subscribe({
-      next: () => {
-        this.router.navigate(['/home']);
-      },
-      error: (err) => {
+    const loginData = {
+      email: this.loginForm.value.email.trim().toLowerCase(),
+      password: this.loginForm.value.password,
+    };
+    
+    this.authservice.login(loginData).subscribe({
+      next: (res) => {
         this.loading = false;
-        this.error = err.error?.message || 'Login failed, please try again';
+        const userName = res.user.name;
+        alert(`Login Successfully! Welcome To PerfumeX, ${userName}`);
+        this.router.navigate(['/home']);
+        console.log('Login Successfully');
+      },
+      error: (error) => {
+        this.loading = false;
+        this.error = error.error?.message || 'Login Failed! Please Try Again.';
+        alert(this.error);
       },
     });
+    this.loginForm.reset();
   }
 }

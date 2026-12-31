@@ -53,13 +53,12 @@
   text-transform: uppercase;
 }
 
-
 /* Inputs */
 .login-box input {
   width: 100%;
   padding: 14px 16px;
 
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 
   border: 1px solid transparent;
   outline: none;
@@ -102,24 +101,22 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-/* Create account text */
-.login-box p {
+.new-account {
   text-align: center;
-  margin-top: 25px;
-  font-size: 20px;
-  font-family: Georgia, "Times New Roman", Times, serif;
-  letter-spacing: 1px;
-  color: #111;
-}
-
-.login-box p a {
   color: #111;
   text-decoration: none;
+  font-family: Georgia, "Times New Roman", Times, serif;
   font-size: 20px;
   cursor: pointer;
+  margin-top: 15px;
 }
 
-.login-box p a:hover {
+.new-account a{
+  color: #111;
+  text-decoration: none;
+}
+
+.new-account a:hover {
   text-decoration: underline;
   color: white;
 }
@@ -129,7 +126,7 @@ select.ng-invalid.ng-touched {
   outline: 2px solid red;
 }
 
-.forget-password{
+.forget-password {
   display: block;
   text-align: right;
   margin-top: 5px;
@@ -139,26 +136,30 @@ select.ng-invalid.ng-touched {
   transition: color 0.2 ease;
 }
 
-.forget-password:hover{
+.forget-password:hover {
   color: white;
   text-decoration: underline;
 }
 
 @keyframes fadeIn {
-  from{
+  from {
     opacity: 0;
     transform: translateY(10px);
   }
-  to{
+  to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-.error {
-  color: #dc2626;
-  font-size: 14px;
-  margin: 8px 0;
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+  width: 100%;
+  margin: 10px auto;
 }
 
 /* Password wrapper */
@@ -197,7 +198,7 @@ select.ng-invalid.ng-touched {
 
 .login-box .toggle-password i {
   font-size: 18px;
-  color: #111; 
+  color: #111;
   transition: color 0.2s ease;
 }
 
@@ -209,7 +210,7 @@ select.ng-invalid.ng-touched {
 }
 
 .login-box .toggle-password:hover i {
-  color: #38bdf8; 
+  color: #38bdf8;
 }
 
 .login-box .toggle-password:focus-visible {

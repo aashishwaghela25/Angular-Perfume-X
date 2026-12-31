@@ -8,6 +8,7 @@ import { LuxuryPerfumesComponent } from './luxury-perfumes/luxury-perfumes.compo
 import { FeaturesBarComponent } from './features-bar/features-bar.component';
 import { ShopByCategoryComponent } from './shop-by-category/shop-by-category.component';
 import { AdvCandlesComponent } from './adv-candles/adv-candles.component';
+import { AdvBodycareComponent } from './adv-bodycare/adv-bodycare.component';
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import { AdvCandlesComponent } from './adv-candles/adv-candles.component';
     FeaturesBarComponent,
     ShopByCategoryComponent,
     AdvCandlesComponent,
+    AdvBodycareComponent,
   ],
   imports: [CommonModule, RouterModule],
   exports: [HomeComponent],

@@ -1,18 +1,26 @@
 <div class="app-layout">
+
+  <!-- Navbar -->
   <app-navbar></app-navbar>
 
+  <!-- Main Content -->
   <main class="app-content">
     <router-outlet></router-outlet>
   </main>
 
+  <!-- Back To Top Button -->
   <button
+    type="button"
     class="back-to-top"
     [class.show]="showTopBtn"
     (click)="scrollToTop()"
-    aria-label="Back to Top"
+    aria-label="Back to top"
+    title="Back to top"
   >
-    <i class="fa-solid fa-arrow-up fa-bounce"></i>
+    <i class="fa-solid fa-arrow-up"></i>
   </button>
 
+  <!-- Footer -->
   <app-footer></app-footer>
+
 </div>

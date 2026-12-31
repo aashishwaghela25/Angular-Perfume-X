@@ -1,0 +1,74 @@
+<section class="shower-gel-page">
+  <h2 class="title">Shower Gel</h2>
+  <p class="subtitle">
+    A refreshing luxury shower gel that gently cleanses, hydrates, and leaves
+    your skin feeling soft, fresh, and beautifully scented.
+  </p>
+
+  <div class="brand-layout">
+    <aside class="gender-sidebar">
+      <h3 class="filter-title">Gender</h3>
+
+      <div class="gender-options">
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="All"
+            [checked]="selectedGender === 'All'"
+            (change)="filterGender('All')"
+          />
+          <span>All Products</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Men"
+            [checked]="selectedGender === 'Men'"
+            (change)="filterGender('Men')"
+          />
+          <span>Men</span>
+        </label>
+
+        <label class="gender-option">
+          <input
+            type="radio"
+            name="gender"
+            value="Women"
+            [checked]="selectedGender === 'Women'"
+            (change)="filterGender('Women')"
+          />
+          <span>Women</span>
+        </label>
+      </div>
+    </aside>
+
+    <main class="product-section">
+      <div class="product-container">
+        <div
+          class="product-card"
+          *ngFor="let product of filteredProducts"
+          [routerLink]="['/viewproductdetails', product._id]"
+        >
+          <div class="product-img">
+            <img [src]="product.image" [alt]="product.name" />
+          </div>
+          <h3>{{ product.name }}</h3>
+
+          <p>{{ product.brand }}</p>
+          <button
+            type="button"
+            (click)="cart(product); $event.stopPropagation()"
+          >
+            Add To Cart
+          </button>
+        </div>
+      </div>
+      <p *ngIf="filteredProducts.length === 0" class="no-products">
+        No Body Lotion found for {{ selectedGender }}. We Will Updated Soon.
+      </p>
+    </main>
+  </div>
+</section>

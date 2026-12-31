@@ -3,7 +3,8 @@
   <div class="cart-box">
     <div class="cart-container">
       <div *ngFor="let p of product; let i = index">
-        <img [src]="p.image" width="100" [alt]="p.name" />
+        <img [src]="p.image" width="100" [alt]="p.name" 
+        [routerLink]="['/viewproductdetails', p._id]"/>
 
         <h3 class="p-name">Name: {{ p.name }}</h3>
         <div class="size-selection">
@@ -37,7 +38,7 @@
       </h2>
     </div>
     <div class="buy-nowBtn" *ngIf="product.length > 0">
-      <button type="button">Buy Now</button>
+      <button type="button" routerLink="/buy-now">Buy Now</button>
     </div>
     <div class="cart-empty">
       <h3 *ngIf="product.length === 0">Your cart is empty!</h3>

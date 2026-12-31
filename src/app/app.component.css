@@ -3,55 +3,98 @@
   min-height: 100vh;
 }
 
+/* Main Layout */
 .app-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
+/* Main Content */
 .app-content {
   flex: 1;
   width: 100%;
-  padding-top: 180px;
+  padding-top: 165px;
+  box-sizing: border-box;
 }
 
 /* Back To Top Button */
 .back-to-top {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 25px;
+  bottom: 25px;
+
+  width: 48px;
+  height: 48px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
   padding: 0;
-  border: none;
-  background: transparent;
+  border: 1px solid #c9a24d;
+  border-radius: 50%;
 
+  background: #111;
   color: #c9a24d;
-  font-size: 28px;
-  line-height: 1;
 
+  font-size: 22px;
   cursor: pointer;
+
   z-index: 1100;
 
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+
   transform: translateY(20px);
 
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    visibility 0.3s ease;
+  transition: all 0.3s ease;
 }
 
+/* Show Button */
 .back-to-top.show {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
+/* Hover Effect */
 .back-to-top:hover {
-  color: #a77d2c;
+  background: #c9a24d;
+  color: #111;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Arrow Icon */
+.back-to-top i {
+  font-size: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  .app-content {
+    padding-top: 140px;
+  }
+
+  .back-to-top {
+    width: 42px;
+    height: 42px;
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .app-content {
+    padding-top: 75px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-content {
+    padding-top: 65px;
+  }
 }

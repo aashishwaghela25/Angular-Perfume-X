@@ -1,15 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MyOrderComponent } from './my-order/my-order.component';
-import { OrderDetailsComponent } from './order-details/order-details.component';
 import { TrackOrderComponent } from './track-order/track-order.component';
+import { FormsModule } from '@angular/forms'; 
 
 @NgModule({
-  declarations: [
-    MyOrderComponent,
-    OrderDetailsComponent,
-    TrackOrderComponent
-  ],
-  imports: [CommonModule],
+  declarations: [TrackOrderComponent],
+  imports: [CommonModule,FormsModule],
 })
 export class OrdersModule {}
